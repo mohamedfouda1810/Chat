@@ -1,0 +1,18 @@
+@if (chatService.currentopenChat()) {
+    <div class="p-3">
+    <div class="flex flex-col mt-4  items-center justify-center p-4  bg-white h-full">
+        <img 
+        [src]="chatService.currentopenChat()?.profilePicture || 'profile.png'"
+        class="roudnded-full w-44 h-44 mb-4 object-cover"/>
+
+        <div class="ml-3">
+            <p class="text-lg font-semibold">
+                {{chatService.currentopenChat()?.fullName | titlecase}} 
+            </p>
+              <p class="text-sm text-gray-500">
+                {{chatService.currentopenChat()?.userName }} 
+            </p>
+        </div>
+    </div>
+</div>
+}

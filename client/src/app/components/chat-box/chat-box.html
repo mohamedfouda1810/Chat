@@ -1,0 +1,90 @@
+<div class="flex chat-box py-2 border-[20px] border-transparent flex-col"
+#chatBox>
+    <div class="h-100 overflow-y-auto">
+          <!-- TEMPORARY: Test if messages display -->
+        <!-- <div class="bg-yellow-100 p-4 mb-4">
+            <h3>Debug Info:</h3>
+            <p>Messages count: {{chatService.chatMessages().length}}</p>
+            <p>Current Chat: {{chatService.currentopenChat()?.userName}}</p>
+            <p>Is Loading: {{chatService.isLoading()}}</p>
+        </div>
+         -->
+        <!-- Load More Button - Improved Logic -->
+        @if (chatService.chatMessages().length >= 10) {
+            <div class="text-center py-1 sticky top-0 w-full bg-white z-10">
+                <button 
+                    (click)="loadMoreMessages()"
+                    [disabled]="chatService.isLoading()"
+                    class="text-gray-500 text-xs shadow px-5 py-2 rounded-full bg-gray-200 hover:text-gray-700 hover:bg-gray-300 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                    @if (chatService.isLoading()) {
+                        <div class="flex items-center gap-2">
+                            <mat-spinner diameter="20" strokeWidth="3"></mat-spinner>
+                            Loading...
+                        </div>
+                    } @else {
+                        Load more messages
+                    }
+                </button>
+            </div>
+        }
+
+        <!-- Messages List -->
+        @for (item of chatService.chatMessages(); track item.id; let last = $last) {
+            @if (item.senderId !== authService.getCurrentUser?.id) {
+                <!-- Received Message -->
+                <div class="flex mb-3 flex-row items-center justify-normal">
+                    <div class="flex items-center justify-center h-10 w-10 rounded-full bg-gradient-to-r from-green-400 to-blue-500 flex-shrink-0 overflow-hidden">
+                        <img 
+                            [src]="chatService.currentopenChat()?.profilePicture||'profile.png'" 
+                            [alt]="chatService.currentopenChat()?.fullName || 'User'"
+                            class="h-full w-full object-cover">
+                    </div>
+                    <div class="chat-message bg-white p-3 rounded-lg ml-2 shadow-sm max-w-[70%]">
+                        <span class="text-sm text-gray-800 block break-words">
+                            {{item.content}}
+                        </span>
+                        <span class="text-right text-gray-400 text-[10px] block mt-1">
+                            {{item.createdDate | date:'short'}}
+                        </span>
+                    </div>
+                </div>
+            } @else {
+                <!-- Sent Message -->
+                <div class="flex flex-row items-center justify-end mb-3">
+                    <div class="chat-message bg-blue-600 p-3 rounded-lg mr-2 shadow-sm text-white max-w-[70%]">
+                        <span class="text-sm block break-words">
+                            {{item.content}}
+                        </span>
+                        <span class="text-right text-blue-200 text-[10px] block mt-1">
+                            {{item.createdDate | date:'short'}}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-center h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex-shrink-0 overflow-hidden">
+                        <img 
+                            [src]="authService.getCurrentUser?.profileImage || 'profile.png'" 
+                            [alt]="authService.getCurrentUser?.fullName || 'You'"
+                            class="h-full w-full object-cover">
+                    </div>
+                </div>
+            }
+        }
+        @empty {
+            <div class="flex flex-col items-center justify-center h-full py-8">
+                @if (chatService.isLoading()) {
+                    <mat-spinner diameter="40" strokeWidth="3"></mat-spinner>
+                    <span class="mt-2 text-gray-500">Loading messages...</span>
+                } @else {
+                    <mat-icon class="text-gray-400 chat-icon" style="font-size: 48px; width: 48px; height: 48px;">
+                        chat
+                    </mat-icon>
+                    <h6 class="text-center text-gray-500 mt-2">
+                        No messages yet
+                    </h6>
+                    <p class="text-center text-gray-400 text-sm mt-1">
+                        Start a conversation by sending a message
+                    </p>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,57 @@
+
+@if (chatService.currentopenChat()) {
+<div class="relative w-full bg=[#dfe7f1] h-full">
+    <div class="chat-header flex justify-between items-center border-b w-full bg-white p-4 ">
+        <div class="flex items-center gap-3">
+            <img 
+            [src]="chatService.currentopenChat()?.profilePicture || 'profile.png'"
+            class="w-10 h-10 rounded-full border-gray-100 border-2 object-cover"/>
+            <div class="font-medium text-gray-700">
+                {{chatService.currentopenChat()?.fullName | titlecase}}
+             <span class="text-gray-400 l-10 mt-4  text-sm font-bold ">
+                {{chatService.status(chatService.currentopenChat()?.userName!)}}
+            </span>
+            </div>
+
+           <div class="cursor-pointer hover:text-blue-500" (click)="displayDialog(chatService.currentopenChat()!.id)">
+  <mat-icon class="cursor-pointer hover:text-red-500">video_call</mat-icon>
+</div>
+
+            <br/>
+          
+        </div>
+     
+        <div>
+            <button mat-icon-button>
+                <mat-icon>more_vert</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="absolute flex items-center bottom-0 border-t w-full bg-white p-4 ">
+        <input type="text" [(ngModel)]="message"  
+            (keypress)="onKeyPress($event)"
+            (input)="onInput()"
+        class="w-full bg-gray-200 focus:outline-none text-gray-900 border rounded-full px-6 p-2 "
+        placeholder="Type Message..."/>
+        <mat-icon (click)="sendMessage()" class="ml-5 cursor-pointer hover:text-blue-900 ">
+            send 
+        </mat-icon>
+
+    </div>
+     <div >
+            <app-chat-box/>
+        </div>
+</div>
+       
+}@else { 
+<div class="flex flex-col items-center justify-center p-4  bg-white h-full">
+    <img src="typing.svg" >
+</div>
+}
+
+
+
+
+
+
+
